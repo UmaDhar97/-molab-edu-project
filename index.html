@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOLAB - All-in-One Learning Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --m-green: #1ccb7a;
+            --m-navy: #001e42;
+            --m-purple: #7d6dfa;
+            --m-bg-light: #f4f9f7;
+            --m-hero-blue: #eef4f9;
+        }
+
+        body { font-family: 'Inter', sans-serif; color: #333; overflow-x: hidden; }
+        
+        .btn-green { background: var(--m-green); color: white; border: none; padding: 12px 30px; border-radius: 5px; font-weight: 600; transition: 0.3s; text-decoration: none; display: inline-block; }
+        .btn-green:hover { background: #14ae66; color: white; transform: translateY(-2px); }
+        .text-green { color: var(--m-green) !important; }
+
+        .top-bar { font-size: 13px; border-bottom: 1px solid #eee; padding: 8px 0; color: #666; }
+        .navbar-brand { font-weight: 800; font-size: 28px; color: var(--m-navy) !important; }
+        .nav-link { font-weight: 600; color: var(--m-navy) !important; margin: 0 10px; font-size: 15px; }
+
+        /* Hero Section */
+
+        .hero-section { background-color: var(--m-hero-blue); padding: 60px 0 0 0; }
+
+        .hero-title { font-size: 64px; font-weight: 800; color: var(--m-navy); line-height: 1.1; }
+
+        .student-badge {
+
+            background: white; padding: 15px 25px; border-radius: 50px 10px 10px 50px;
+
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); position: absolute; bottom: 25%; right: 5%;
+
+        }
+
+
+        .features-bar { background: var(--m-green); color: white; padding: 60px 0; }
+        .promo-box { background: var(--m-hero-blue); padding: 30px; border-left: 10px solid #14ae66; height: 100%; color: var(--m-navy); border-radius: 0 10px 10px 0; }
+
+        .achievement-sec { background: var(--m-bg-light); padding: 80px 0; text-align: center; }
+        .stat-item { border-right: 1px solid #e0e0e0; }
+        .stat-item:last-child { border-right: none; }
+
+        .course-card { border: 1px solid #f0f0f0; border-radius: 12px; transition: 0.3s; overflow: hidden; height: 100%; background: #fff; position: relative; }
+        .course-card:hover { box-shadow: 0 15px 35px rgba(0,0,0,0.1); transform: translateY(-5px); }
+        .price-badge { position: absolute; top: 15px; right: 15px; background: var(--m-purple); color: white; padding: 5px 15px; border-radius: 5px; font-weight: 700; z-index: 2; }
+
+        .cat-card { padding: 40px 20px; border-radius: 15px; text-align: center; transition: 0.3s; border: 1px solid transparent; cursor: pointer; height: 100%; background: white; }
+        .cat-card:hover { transform: translateY(-10px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); border-color: var(--m-green); }
+        .cat-card i { font-size: 40px; margin-bottom: 20px; }
+
+        .inst-img { border-radius: 15px; width: 100%; height: 350px; object-fit: cover; }
+        .social-hover { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); background: white; padding: 10px 20px; border-radius: 50px; display: flex; gap: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+
+        .cta-community { background: var(--m-green); border-radius: 20px; padding: 60px; color: white; }
+
+        footer { background: #051024; color: #a0aec0; padding: 80px 0 30px; }
+        footer h4 { color: white; margin-bottom: 25px; font-size: 18px; }
+        footer a { color: #a0aec0; text-decoration: none; transition: 0.3s; display: block; margin-bottom: 12px; }
+        footer a:hover { color: var(--m-green); padding-left: 5px; }
+        .social-box { width: 35px; height: 35px; background: #1a273d; display: inline-flex; align-items: center; justify-content: center; color: white; border-radius: 5px; margin-right: 10px; }
+
+
+        /* Knowledge Sharing Section */
+.knowledge-sec { 
+    padding: 100px 0; 
+}
+.knowledge-content { 
+    padding-left: 50px; 
+}
+.btn-read-more { 
+    background: var(--m-green); 
+    color: white; 
+    border: none; 
+    padding: 15px 40px; 
+    border-radius: 5px; 
+    font-weight: 700; 
+    margin-top: 30px;
+    transition: 0.3s;
+}
+.btn-read-more:hover { 
+    background: #14ae66; 
+    transform: translateY(-2px); 
+}
+/* Contact & Promo Section */
+.promo-contact-sec {
+    padding: 100px 0;
+    background-color: #ffffff;
+}
+
+.promo-title {
+    color: #00173c;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 30px;
+}
+
+.contact-card {
+    border: 1px solid #eee;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+}
+
+.contact-header {
+    background-color: #00d084;
+    color: white;
+    padding: 40px;
+}
+
+.contact-header h3 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.contact-header p {
+    font-size: 16px;
+    opacity: 0.9;
+    margin: 0;
+}
+
+.contact-body {
+    padding: 40px;
+}
+
+.contact-body .form-control {
+    background-color: #f8f9fa;
+    border: 1px solid #eee;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
+.btn-submit {
+    background-color: #00d084;
+    color: white;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 5px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.btn-submit:hover {
+    background-color: #00b371;
+}
+
+/* Knowledge Sharing Section */
+.knowledge-sec { 
+    padding: 100px 0; 
+}
+.knowledge-content { 
+    padding-left: 50px; 
+}
+.btn-read-more { 
+    background: var(--m-green); 
+    color: white; 
+    border: none; 
+    padding: 15px 40px; 
+    border-radius: 5px; 
+    font-weight: 700; 
+    margin-top: 30px;
+    transition: 0.3s;
+}
+.btn-read-more:hover { 
+    background: #14ae66; 
+    transform: translateY(-2px); 
+}
+
+
+/* Popular Courses Section */
+.courses-sec {
+    padding: 100px 0;
+    background-color: #f9fbfd;
+}
+
+.section-title {
+    color: #00173c;
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 50px;
+}
+
+.course-card {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+    margin-bottom: 30px;
+    height: 100%;
+}
+
+.course-card:hover {
+    transform: translateY(-10px);
+}
+
+.course-img-wrapper {
+    position: relative;
+}
+
+.course-price {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    background: #6f6af7; 
+    color: #fff;
+    padding: 5px 15px;
+    border-radius: 5px;
+    font-weight: 700;
+}
+
+.course-body {
+    padding: 25px;
+}
+
+.course-body h3 {
+    font-size: 18px;
+    color: #00173c;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    font-weight: 600;
+    min-height: 54px;
+}
+
+.course-meta {
+    display: flex;
+    justify-content: flex-start;
+    gap: 20px;
+    font-size: 14px;
+    color: #6c757d;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+
+.course-meta i {
+    color: #00d084;
+    margin-right: 5px;
+}
+
+
+
+/* CTA Banner Section */
+.cta-banner {
+    background-color: #00d084; 
+    border-radius: 15px;
+    padding: 60px;
+    margin: 80px 0;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-banner h2 {
+    font-size: 40px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+.btn-cta-white {
+    background-color: white;
+    color: #00173c;
+    padding: 15px 35px;
+    border-radius: 5px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-block;
+}
+/* Partners / Trust Section */
+.partners-sec {
+    padding: 80px 0;
+    background-color: #fff;
+}
+
+.partners-title {
+    color: #00173c;
+    font-size: 36px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.partners-title span {
+    color: #00d084; 
+}
+
+.logo-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.logo-item {
+    flex: 1;
+    min-width: 150px;
+    text-align: center;
+}
+
+.logo-item img {
+    max-width: 140px;
+    height: auto;
+    filter: grayscale(100%);
+    opacity: 0.7;
+    transition: 0.3s;
+}
+
+.logo-item img:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+}
+/* Testimonials Section */
+.testimonials-sec {
+    padding-bottom: 100px;
+}
+
+.testimonial-card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid #f0f0f0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+    height: 100%;
+}
+
+.student-info {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.student-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    object-fit: cover;
+    margin-right: 20px;
+}
+
+.rating {
+    color: #ffb400; 
+    font-size: 14px;
+}
+
+/* Small Devices  */
+@media (max-width: 576px) {
+
+    .hero-title {
+        font-size: 32px;
+        text-align: center;
+    }
+
+    .hero-section {
+        padding: 40px 0;
+        text-align: center;
+    }
+
+    .student-badge {
+        position: static;
+        margin-top: 15px;
+        justify-content: center;
+    }
+
+    .knowledge-content {
+        padding-left: 0;
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .promo-title {
+        font-size: 26px;
+        text-align: center;
+    }
+
+    .cta-banner {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .cta-banner h2 {
+        font-size: 24px;
+    }
+
+    .navbar-nav {
+        text-align: center;
+    }
+
+    .top-bar {
+        display: none;
+    }
+
+    .logo-grid {
+        justify-content: center;
+    }
+
+    .course-body h3 {
+        min-height: auto;
+    }
+}
+
+
+/* Medium Devices*/
+@media (min-width: 576px) and (max-width: 992px) {
+
+    .hero-title {
+        font-size: 42px;
+    }
+
+    .student-badge {
+        bottom: 10%;
+        right: 5%;
+    }
+
+    .knowledge-content {
+        padding-left: 0;
+        margin-top: 30px;
+    }
+
+    .promo-title {
+        font-size: 32px;
+    }
+
+    .cta-banner {
+        flex-direction: column;
+        gap: 25px;
+        text-align: center;
+    }
+
+    .cta-banner h2 {
+        font-size: 30px;
+    }
+
+    .logo-grid {
+        justify-content: center;
+        gap: 20px;
+    }
+}
+
+
+/* Large Devices */
+@media (min-width: 992px) {
+
+    .hero-title {
+        font-size: 64px;
+    }
+
+    .knowledge-content {
+        padding-left: 50px;
+    }
+
+    .cta-banner {
+        flex-direction: row;
+    }
+}
+
+
+    </style>
+</head>
+<body>
+
+   <div class="top-bar d-none d-lg-block">
+
+        <div class="container d-flex justify-content-between">
+
+            <div><i class="fa fa-phone text-green me-2"></i> +008 1234 5678 <span class="mx-3">|</span> <i class="fa fa-envelope text-green me-2"></i> hello@molab.com</div>
+
+            <div><a href="#" class="text-decoration-none text-muted me-3">Become An Instructor</a> <a href="#" class="text-decoration-none text-muted">Contact</a></div>
+
+        </div>
+
+    </div>
+
+
+
+    <nav class="navbar navbar-expand-lg bg-white sticky-top shadow-sm">
+
+        <div class="container">
+
+            <a class="navbar-brand" href="#">MOLAB</a>
+
+            <div class="collapse navbar-collapse" id="navbarContent">
+
+                <ul class="navbar-nav mx-auto">
+
+                    <li class="nav-item"><a class="nav-link" href="#">Home <i class="fa fa-chevron-down small"></i></a></li>
+
+                    <li class="nav-item"><a class="nav-link" href="#">About Us</a></li>
+
+                    <li class="nav-item"><a class="nav-link" href="#">Courses <i class="fa fa-chevron-down small"></i></a></li>
+
+                    <li class="nav-item"><a class="nav-link" href="#">Pages <i class="fa fa-chevron-down small"></i></a></li>
+
+                    <li class="nav-item"><a class="nav-link" href="#">Blog <i class="fa fa-chevron-down small"></i></a></li>
+
+                    <li class="nav-item"><a class="nav-link" href="#">Contact Us</a></li>
+
+                </ul>
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <button class="btn-green">Get Started</button>
+
+                    <div class="btn-green px-3"><i class="fa fa-user"></i></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <section class="hero-section">
+
+        <div class="container">
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-6 mb-5">
+
+                    <p class="text-green fw-bold">FOR A BETTER FUTURE</p>
+
+                    <h1 class="hero-title">A Course Is Essential For Building A <span class="text-green">Career</span></h1>
+
+                    <p class="text-muted fs-5 my-4">The experience of our instructors benefits your career.</p>
+
+                    <button class="btn-green py-3 px-5">Find Courses</button>
+
+                </div>
+
+                <div class="col-lg-6 position-relative">
+
+                    <img src="https://images.pexels.com/photos/3762800/pexels-photo-3762800.jpeg?auto=compress&cs=tinysrgb&w=600" class="img-fluid" alt="Student">
+
+                    <div class="student-badge d-flex align-items-center">
+
+                        <i class="fa fa-users-rectangle fa-2x text-green me-3"></i>
+
+                        <div><p class="mb-0 small text-muted fw-bold">Total Online Student</p><h4 class="mb-0 text-green">125,000 +</h4></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+    <section class="features-bar">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <i class="fa fa-laptop-code fa-2x mb-3"></i>
+                    <h5>Expedite Learning</h5>
+                    <p class="small opacity-75">Adopting fast learning techniques by real-world experts</p>
+                </div>
+                <div class="col-md-3">
+                    <i class="fa fa-share-nodes fa-2x mb-3"></i>
+                    <h5>Open-source Platform</h5>
+                    <p class="small opacity-75">The world's learning open-source platform that helps your career</p>
+                </div>
+                <div class="col-md-3">
+                    <i class="fa fa-lightbulb fa-2x mb-3"></i>
+                    <h5>Maximum Efficiency</h5>
+                    <p class="small opacity-75">Learning from the course has potential to achieve maximum efficiency</p>
+                </div>
+                <div class="col-md-3">
+                    <div class="promo-box">
+                        <i class="fa fa-graduation-cap fa-2x mb-2 text-green "></i>
+                        <h6>New additions published each month</h6>
+                        <p class="small mb-0">Choose from 25,000+ online video courses</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<section class="knowledge-sec">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="position-relative">
+                    <img src="https://images.pexels.com/photos/3184328/pexels-photo-3184328.jpeg?auto=compress&cs=tinysrgb&w=800" class="img-fluid rounded-4" alt="Team collaborating">
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="knowledge-content">
+                    <h2 class="display-5 fw-bold mb-4" style="color: var(--m-navy);">
+                        We Share <span class="text-green">Knowledge</span> Among The World
+                    </h2>
+                    <p class="text-muted mb-4">
+                        Curabitur arcu erat, accumsan id imperdiet et porttitor at sem. Curabitur non nulla sit amet nisl tempus convallis quis ac lectus.
+                    </p>
+                    <p class="text-muted mb-4">
+                        Proin eget tortor risus. Sed porttitor lectus nibh. Praesent sapien massa, convallis a pellentesque nec, egestas non nisi. Mauris blandit aliquet elit, eget tincidunt nibh pulvinar ultricies ligula sed magna dictum porta.
+                    </p>
+                    <button class="btn-read-more">Read More</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    <section class="achievement-sec">
+        <div class="container">
+            <h2 class="mb-5 fw-bold">Our Achievements</h2>
+            <div class="row">
+                <div class="col-md-3 stat-item">
+                    <h2 class="text-green fw-bold">25,000+</h2>
+                    <p class="text-muted">Courses & Videos</p>
+                </div>
+                <div class="col-md-3 stat-item">
+                    <h2 class="text-green fw-bold">125,000+</h2>
+                    <p class="text-muted">Students Enrolled</p>
+                </div>
+                <div class="col-md-3 stat-item">
+                    <h2 class="text-green fw-bold">10,000+</h2>
+                    <p class="text-muted">Course Instructors</p>
+                </div>
+                <div class="col-md-3 stat-item">
+                    <h2 class="text-green fw-bold">100+</h2>
+                    <p class="text-muted">Satisfaction Rate</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section class="courses-sec">
+    <div class="container">
+        <h2 class="section-title">Popular Courses</h2>
+        <div class="row">
+            <div class="col-lg-3 col-md-6">
+                <div class="course-card">
+                    <div class="course-img-wrapper">
+                        <img src="./Images/course 01.jpg" class="img-fluid" alt="Team collaborating">
+                        <span class="course-price">$15</span>
+                    </div>
+                    <div class="course-body">
+                        <h3>Complete Guideline From Zero To Hero In Web Development</h3>
+                        <div class="course-meta">
+                            <span><i class="far fa-clock"></i> 30/01/23</span>
+                            <span><i class="far fa-user"></i> 1 Students</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="course-card">
+                    <div class="course-img-wrapper">
+                       <img src="./Images/course 02.jpg" class="img-fluid" alt="Team collaborating">
+                        <span class="course-price">$14</span>
+                    </div>
+                    <div class="course-body">
+                        <h3>Finance Fundamentals - Easy Guide To Better Finances</h3>
+                        <div class="course-meta">
+                            <span><i class="far fa-clock"></i> 30/01/23</span>
+                            <span><i class="far fa-user"></i> 1 Students</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="course-card">
+                    <div class="course-img-wrapper">
+                       <img src="./Images/course 03.jpg" class="img-fluid"alt="Team collaborating">
+                        <span class="course-price">$50</span>
+                    </div>
+                    <div class="course-body">
+                        <h3>Medical Terminology - Start Basic Learning Course</h3>
+                        <div class="course-meta">
+                            <span><i class="far fa-clock"></i> 20/09/23</span>
+                            <span><i class="far fa-user"></i> 1 Students</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="course-card">
+                    <div class="course-img-wrapper">
+                       <img src="./Images/course 04.jpg" class="img-fluid" alt="Team collaborating">
+                        <span class="course-price">$99</span>
+                    </div>
+                    <div class="course-body">
+                        <h3>Photography Is A Complete Guideline For Easy Learning</h3>
+                        <div class="course-meta">
+                            <span><i class="far fa-clock"></i> 30/01/23</span>
+                            <span><i class="far fa-user"></i> 1 Students</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section class="py-5 bg-light">
+        <div class="container py-4">
+            <h2 class="mb-5 fw-bold text-center">Explore The Categories</h2>
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-2 col-md-4"><div class="cat-card"><i class="fa fa-code text-primary"></i><h6>Development</h6></div></div>
+                <div class="col-lg-2 col-md-4"><div class="cat-card"><i class="fa fa-bullhorn text-success"></i><h6>Marketing</h6></div></div>
+                <div class="col-lg-2 col-md-4"><div class="cat-card"><i class="fa fa-briefcase text-warning"></i><h6>Business</h6></div></div>
+                <div class="col-lg-2 col-md-4"><div class="cat-card"><i class="fa fa-camera text-info"></i><h6>Photography</h6></div></div>
+                <div class="col-lg-2 col-md-4"><div class="cat-card"><i class="fa fa-terminal text-danger"></i><h6>Programming</h6></div></div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="partners-sec">
+    <div class="container">
+        <h2 class="partners-title">
+            Join Businesses Around The World<br>
+            Who Believe In <span>Molab</span>
+        </h2>
+
+        <div class="logo-grid">
+            <div class="logo-item">
+                <img src="./Images/picture 03.jpg" alt="University Logo">
+            </div>
+            <div class="logo-item">
+                <img src="./Images/picture 04.jpg" alt="University Logo">
+            </div>
+            <div class="logo-item">
+                <img src="./Images/picture 05.jpg" alt="Academics Prestige College">
+            </div>
+            <div class="logo-item">
+                <img src="./Images/picture 06.jpg" alt="State College">
+            </div>
+            <div class="logo-item">
+                <img src="./Images/picture 07.jpg" alt="University State">
+            </div>
+            <div class="logo-item">
+                <img src="./Images/picture 08.jpg" alt="University State">
+            </div>
+        </div>
+    </div>
+</section>
+<section class="promo-contact-sec">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <h2 class="promo-title">
+                    Learn At Your Own Pace, With Lifetime Access Anywhere And Any Device 
+                </h2>
+                <div class="promo-image mt-4">
+                     <img src="https://images.pexels.com/photos/3762800/pexels-photo-3762800.jpeg?auto=compress&cs=tinysrgb&w=600" class="img-fluid" alt="Student">
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="contact-card">
+                    <div class="contact-header">
+                        <h3>Contact Now </h3>
+                        <p>More than 100 Courses are free for this month </p>
+                    </div>
+                    <div class="contact-body">
+                        <form>
+                            <input type="text" class="form-control" placeholder="Your Name" required> 
+                            <input type="email" class="form-control" placeholder="Email" required> 
+                            <textarea class="form-control" placeholder="Message" rows="4" required></textarea> 
+                            <button type="submit" class="btn-submit">Submit Now</button> 
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <section class="py-5">
+        <div class="container text-center">
+            <h2 class="mb-5 fw-bold">These Are Our Instructors</h2>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="position-relative">
+                        <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=400" class="inst-img">
+                        <div class="social-hover"><i class="fab fa-facebook-f"></i><i class="fab fa-twitter"></i><i class="fab fa-linkedin-in"></i></div>
+                    </div>
+                    <h5 class="mt-3 mb-0">William James</h5><p class="text-muted small">Full Stack Developer</p>
+                </div>
+                <div class="col-md-3">
+                    <div class="position-relative">
+                        <img src="https://images.pexels.com/photos/1181682/pexels-photo-1181682.jpeg?auto=compress&cs=tinysrgb&w=400" class="inst-img">
+                        <div class="social-hover"><i class="fab fa-facebook-f"></i><i class="fab fa-twitter"></i><i class="fab fa-linkedin-in"></i></div>
+                    </div>
+                    <h5 class="mt-3 mb-0">Sally Welch</h5><p class="text-muted small">Art Director</p>
+                </div>
+                <div class="col-md-3">
+                    <div class="position-relative">
+                        <img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=400" class="inst-img">
+                        <div class="social-hover"><i class="fab fa-facebook-f"></i><i class="fab fa-twitter"></i><i class="fab fa-linkedin-in"></i></div>
+                    </div>
+                    <h5 class="mt-3 mb-0">Willie Mcdonagh</h5><p class="text-muted small">Photographer</p>
+                </div>
+                <div class="col-md-3">
+                    <div class="position-relative">
+                        <img src="https://images.pexels.com/photos/1181519/pexels-photo-1181519.jpeg?auto=compress&cs=tinysrgb&w=400" class="inst-img">
+                        <div class="social-hover"><i class="fab fa-facebook-f"></i><i class="fab fa-twitter"></i><i class="fab fa-linkedin-in"></i></div>
+                    </div>
+                    <h5 class="mt-3 mb-0">Jesse Joslin</h5><p class="text-muted small">Content Strategist</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section class="container">
+    <div class="cta-banner d-flex justify-content-between align-items-center">
+        <div>
+            <p class="mb-0">Study at Your Own Pace</p>
+            <h2>Enhance Your Career By<br>Following Our Online Courses</h2>
+        </div>
+        <div>
+            <a href="#" class="btn-cta-white">Get Started</a>
+        </div>
+        </div>
+</section>
+
+<section class="testimonials-sec">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-5">
+            <h2 class="fw-bold" style="color: #00173c;">What Our Happy Student Say</h2>
+            <button class="btn btn-success" style="background-color: #00d084; border: none; padding: 10px 25px;">View All</button>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="testimonial-card">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="student-info">
+                            <img src="./Images/picture 01.jpg" class="student-img" class="img-fluid" alt="Norma Cain">
+                            <div>
+                                <h5 class="mb-0 fw-bold">Norma Cain</h5>
+                                <small class="text-muted">Student Gardant</small>
+                            </div>
+                        </div>
+                        <div class="rating">
+                            ★★★★★
+                        </div>
+                    </div>
+                    <p class="text-muted mt-3 italic">
+                        "Nulla porttitor accumsan tincidunt. Curabitur aliquet quam id dui posuere blandit. Quisque velit nisi, pretium ut lacinia in, elementum id enim Vivamus magna justo lacinia eget. Curabitur aliquet quam id dui posuere blandit."
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="testimonial-card">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="student-info">
+                            <img src="./Images/picture 02.jpg" class="student-img" alt="James Katliv">
+                            <div>
+                                <h5 class="mb-0 fw-bold">James katliv</h5>
+                                <small class="text-muted">Student</small>
+                            </div>
+                        </div>
+                        <div class="rating">
+                            ★★★★★
+                        </div>
+                    </div>
+                    <p class="text-muted mt-3 italic">
+                        "Nulla porttitor accumsan tincidunt. Curabitur aliquet quam id dui posuere blandit. Quisque velit nisi, pretium ut lacinia in, elementum id enim Vivamus magna justo lacinia eget. Curabitur aliquet quam id dui posuere blandit."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section class="py-5">
+        <div class="container">
+            <div class="cta-community text-center">
+                <h2 class="display-5 fw-bold mb-3">Join Our Community</h2>
+                <p class="mb-4 opacity-75">Stay ahead of the game and stay informed with our latest news and exclusive offers.</p>
+                <div class="input-group mb-3 mx-auto shadow-sm" style="max-width: 500px; height: 55px;">
+                    <input type="email" class="form-control border-0 px-4" placeholder="Your email address">
+                    <button class="btn btn-dark px-4 fw-bold">Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4">
+                    <h2 class="text-white mb-4 fw-bold">MOLAB</h2>
+                    <p class="small lh-lg">Vivamus suscipit tortor eget felis porttitor volutpat. Donec rutrum congue leo eget malesuada. Curabitur Nulla porttitor accumsan tincidunt.</p>
+                    <div class="mt-4">
+                        <div class="social-box"><i class="fab fa-facebook-f"></i></div>
+                        <div class="social-box"><i class="fab fa-twitter"></i></div>
+                        <div class="social-box"><i class="fab fa-instagram"></i></div>
+                        <div class="social-box"><i class="fab fa-linkedin-in"></i></div>
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <h4>Popular Courses</h4>
+                    <a href="#">Web Development</a><a href="#">Computer Science</a><a href="#">Design</a><a href="#">Marketing</a>
+                </div>
+                <div class="col-lg-2">
+                    <h4>Company</h4>
+                    <a href="#">About Us</a><a href="#">Courses</a><a href="#">Instructor</a><a href="#">Privacy Policy</a>
+                </div>
+                <div class="col-lg-4">
+                    <h4>Contact Info</h4>
+                    <p class="small mb-2"><i class="fa fa-location-dot text-green me-2"></i> IIUC Female Zone</p>
+                    <p class="small mb-2"><i class="fa fa-phone text-green me-2"></i> +008 1234 5678</p>
+                    <p class="small mb-2"><i class="fa fa-envelope text-green me-2"></i> hello@molab.com</p>
+                </div>
+            </div>
+            <hr class="mt-5 border-secondary opacity-25">
+            <div class="text-center small pt-3 opacity-50">© 2026 Molab. All Rights Reserved.</div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
